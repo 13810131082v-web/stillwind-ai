@@ -1,0 +1,9 @@
+# local runtime and user content
+.venv/
+data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
