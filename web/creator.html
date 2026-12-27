@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="微动 AI · Stillwind 创作者：婉好你的手。认识把静图变成微风的创作者，并通过 Gmail 联系。">
+  <title>创作者 · 婉好你的手 | 微动 AI · Stillwind</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#080d13;--ink:#f2f7f8;--muted:#91a5b3;--dim:#60798b;--mint:#7de3d2;--sky:#82bcff;--amber:#ffd18c;--line:rgba(160,194,213,.15);font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color-scheme:dark}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 15% 0%,rgba(45,127,126,.23),transparent 68%),radial-gradient(ellipse 55% 60% at 92% 50%,rgba(74,89,151,.2),transparent 70%),radial-gradient(ellipse 60% 55% at 65% 112%,rgba(96,134,110,.11),transparent 70%),linear-gradient(155deg,#0a111a 0%,#080d13 48%,#0b1018 100%);z-index:-4}
+    body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(rgba(197,224,227,.26) .65px,transparent .85px),radial-gradient(rgba(151,200,222,.16) .55px,transparent .8px);background-position:0 0,11px 17px;background-size:27px 27px,41px 43px;mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 68%);z-index:-3}
+    a{color:inherit}
+    .aurora{position:fixed;border-radius:50%;filter:blur(5px);pointer-events:none;z-index:-2;opacity:.65}
+    .aurora.one{width:510px;height:510px;left:-190px;top:16%;background:radial-gradient(circle,rgba(54,195,176,.13),transparent 67%);animation:breathe 12s ease-in-out infinite alternate}
+    .aurora.two{width:520px;height:520px;right:-200px;top:5%;background:radial-gradient(circle,rgba(116,154,255,.12),transparent 68%);animation:breathe 15s ease-in-out -5s infinite alternate}
+    .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+    nav{height:86px;max-width:1220px;margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand img{width:39px;height:39px;border-radius:12px;box-shadow:0 0 25px rgba(125,227,210,.16)}
+    .brand strong{font-size:18px;font-weight:680;letter-spacing:.04em;display:block;line-height:1.15}
+    .brand strong em{font-style:normal;color:var(--mint);font-weight:500}
+    .brand small{display:block;color:var(--dim);font-size:8px;letter-spacing:.18em;margin-top:4px}
+    .back{height:36px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 14px;text-decoration:none;color:#c5d6e0;background:rgba(18,29,39,.55);font-size:11.5px;backdrop-filter:blur(12px);transition:.2s}
+    .back:hover{border-color:rgba(125,227,210,.4);color:#f2fffb;background:rgba(125,227,210,.07);transform:translateX(-2px)}
+    .back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    main{max-width:1220px;margin:0 auto;padding:28px 34px 60px;min-height:calc(100vh - 150px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:58px;align-items:center;position:relative}
+    .intro{position:relative;z-index:2;padding:30px 0 36px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#8edccf;font-size:9.5px;letter-spacing:.21em;font-weight:650;margin-bottom:25px}
+    .eyebrow i{width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--mint));display:inline-block}
+    .eyebrow b{font-weight:500;color:#b2d8d7;background:rgba(125,227,210,.08);border:1px solid rgba(125,227,210,.18);border-radius:99px;padding:4px 9px;letter-spacing:.12em}
+    .hello{font-size:clamp(30px,3vw,44px);line-height:1.3;letter-spacing:.06em;color:#c9d6df;font-weight:350;margin:0 0 2px}
+    h1{margin:0;font-family:"STZhongsong","FangSong","Microsoft YaHei UI",serif;font-size:clamp(54px,6.6vw,94px);font-weight:700;line-height:1.27;letter-spacing:.055em;color:#ecf7f5;text-shadow:0 6px 48px rgba(69,202,183,.14);position:relative;display:inline-block}
+    h1::after{content:"";display:block;position:absolute;left:4px;bottom:5px;height:12px;width:75%;background:linear-gradient(90deg,rgba(125,227,210,.24),rgba(130,188,255,.11),transparent);border-radius:99px;z-index:-1;filter:blur(3px)}
+    .name-underline{display:flex;align-items:center;gap:10px;margin:9px 0 26px;height:20px}
+    .name-underline svg{height:20px;width:190px;overflow:visible}
+    .name-underline path{fill:none;stroke:rgba(125,227,210,.75);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 5;stroke-dashoffset:0;animation:drift 13s linear infinite}
+    .name-underline span{font-size:10px;color:#748e9e;letter-spacing:.16em}
+    .role{display:flex;align-items:center;gap:9px;font-size:13px;color:#b8cad5;letter-spacing:.07em;margin:0 0 21px;font-weight:400}
+    .role .mark{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(125,227,210,.09),0 0 16px rgba(125,227,210,.45)}
+    .bio{font-size:14px;line-height:2.05;color:#91a6b5;max-width:545px;margin:0 0 25px;font-weight:350;letter-spacing:.025em;user-select:text}
+    .bio strong{color:#c5dcd9;font-weight:450}
+    .quote{font-family:"STZhongsong","FangSong",serif;font-size:clamp(18px,1.65vw,23px);letter-spacing:.07em;color:#c0d8d9;margin:0 0 30px;line-height:1.7;font-weight:400;display:flex;align-items:flex-start;gap:9px}
+    .quote::before{content:"“";font-family:Georgia,serif;color:var(--mint);font-size:38px;line-height:.86;opacity:.75;margin-top:2px}
+    .quote em{font-style:normal;color:#ecf5ee}
+    .values{display:flex;flex-wrap:wrap;gap:9px}
+    .value{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(155,190,207,.14);background:rgba(16,27,37,.52);border-radius:99px;padding:6px 12px;color:#9bb3c2;font-size:10.5px;letter-spacing:.05em;backdrop-filter:blur(8px)}
+    .value svg{width:13px;height:13px;stroke:#7edacb;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .portrait-zone{position:relative;display:flex;justify-content:center;align-items:center;min-height:540px}
+    .halo{position:absolute;width:min(390px,80%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(124,221,207,.17),rgba(102,140,208,.08) 40%,transparent 68%);filter:blur(8px);animation:breathe 8s ease-in-out infinite alternate}
+    .orbit{position:absolute;width:398px;height:398px;max-width:84vw;max-height:84vw;border-radius:50%;border:1px solid rgba(125,227,210,.11);animation:spin 42s linear infinite}
+    .orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%;background:#8ae6d6;box-shadow:0 0 12px #6fd9c9}
+    .orbit::before{width:5px;height:5px;left:52px;top:51px}
+    .orbit::after{width:3px;height:3px;right:38px;bottom:88px;background:#a7c9ff;box-shadow:0 0 10px #8bbfff}
+    .orbit.second{width:448px;height:448px;max-width:93vw;max-height:93vw;border-style:dashed;border-color:rgba(154,185,206,.1);animation-direction:reverse;animation-duration:70s}
+    .orbit.second::before{left:auto;right:88px;top:28px;width:3px;height:3px;background:#ffd393;box-shadow:0 0 10px #ffd393}
+    .orbit.second::after{left:56px;bottom:88px;right:auto;width:4px;height:4px;background:#84e5d5}
+    .profile-card{width:min(370px,88vw);border-radius:29px;border:1px solid rgba(171,207,216,.21);background:linear-gradient(152deg,rgba(30,46,58,.81),rgba(16,26,37,.83) 48%,rgba(17,23,39,.86));backdrop-filter:blur(22px);box-shadow:0 36px 90px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.085),0 0 0 6px rgba(125,227,210,.025);padding:28px 28px 23px;position:relative;z-index:2;overflow:hidden}
+    .profile-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.075),transparent 27%);pointer-events:none}
+    .card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+    .card-label{display:flex;align-items:center;gap:7px;color:#8fa6b6;font-size:9px;letter-spacing:.17em;font-weight:600}
+    .card-label i{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(125,227,210,.8)}
+    .card-no{color:#526b7c;font-size:9px;letter-spacing:.14em;font-family:Consolas,monospace}
+    .avatar-wrap{display:flex;justify-content:center;padding:24px 0 17px;position:relative}
+    .avatar{width:145px;height:145px;border-radius:48%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#26646a,#143640 50%,#0d1d2d 100%);border:1px solid rgba(125,227,210,.36);box-shadow:0 0 0 7px rgba(125,227,210,.035),0 0 0 14px rgba(125,227,210,.018),0 20px 48px rgba(0,0,0,.37),inset 0 0 36px rgba(125,227,210,.14);overflow:hidden}
+    .avatar::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 200deg,transparent,rgba(125,227,210,.22),transparent 30%,rgba(132,184,255,.16),transparent 58%);animation:spin 20s linear infinite}
+    .avatar::after{content:"";position:absolute;inset:5px;border-radius:47%;background:radial-gradient(circle at 38% 25%,#245763,#112d39 58%,#0c1c2a);border:1px solid rgba(255,255,255,.07)}
+    .avatar span{position:relative;z-index:1;font-family:"STZhongsong","FangSong",serif;font-size:69px;font-weight:600;color:#d7faf1;text-shadow:0 0 25px rgba(125,227,210,.42),0 4px 0 rgba(4,18,25,.4)}
+    .avatar .tiny-wind{position:absolute;z-index:2;right:9px;bottom:20px;width:37px;height:25px;fill:none;stroke:#86e9d7;stroke-width:2.2;stroke-linecap:round;opacity:.85}
+    .card-name{text-align:center;margin:0;font-family:"STZhongsong","FangSong","Microsoft YaHei UI",serif;font-size:29px;letter-spacing:.09em;font-weight:600;color:#effaf8}
+    .card-role{text-align:center;color:#7692a4;font-size:10px;letter-spacing:.16em;margin-top:7px}
+    .card-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(157,191,208,.19),transparent);margin:22px 0 17px}
+    .contact-label{display:flex;justify-content:space-between;align-items:center;color:#738b9b;font-size:9.5px;letter-spacing:.13em;margin-bottom:9px}
+    .contact-label span{font-family:Consolas,monospace;opacity:.6}
+    .gmail-box{display:flex;align-items:center;gap:11px;border:1px solid rgba(165,195,210,.17);background:rgba(6,14,22,.5);border-radius:13px;padding:11px 10px 11px 12px;min-height:62px;transition:.2s;position:relative;overflow:hidden}
+    .gmail-box.ready:hover{border-color:rgba(125,227,210,.42);background:rgba(125,227,210,.06)}
+    .mail-icon{flex:none;width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:rgba(125,227,210,.095);color:var(--mint);border:1px solid rgba(125,227,210,.13)}
+    .mail-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .mail-copy{flex:1;min-width:0}
+    .mail-copy small{display:block;color:#6c8797;font-size:9px;letter-spacing:.11em;margin-bottom:2px}
+    .mail-copy a,.mail-copy .empty{display:block;color:#e5f3f1;text-decoration:none;font-family:Consolas,"Segoe UI",monospace;font-size:12.5px;letter-spacing:.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mail-copy .empty{font-family:"Microsoft YaHei UI",sans-serif;color:#92a9b7;font-size:11.5px;font-weight:400}
+    .mail-copy a:hover{color:var(--mint)}
+    .copy-btn{flex:none;width:31px;height:31px;border-radius:8px;border:1px solid rgba(155,189,205,.16);background:rgba(129,166,183,.06);color:#8ca7b8;display:grid;place-items:center;cursor:pointer;padding:0;transition:.18s}
+    .copy-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+    .copy-btn:hover:not(:disabled){color:#e1f9f5;border-color:rgba(125,227,210,.37);background:rgba(125,227,210,.09)}
+    .copy-btn:disabled{opacity:.28;cursor:not-allowed}
+    .card-foot{display:flex;justify-content:center;align-items:center;gap:7px;color:#587182;font-size:9.4px;letter-spacing:.08em;margin-top:16px;text-align:center}
+    .card-foot svg{width:12px;height:12px;stroke:#638b90;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    .wind-symbol{position:absolute;pointer-events:none;fill:none;stroke:rgba(125,227,210,.26);stroke-width:1.4;stroke-linecap:round;z-index:0}
+    .wind-symbol.w1{width:178px;right:-23px;top:38px;animation:float 6s ease-in-out infinite alternate}
+    .wind-symbol.w2{width:160px;left:-50px;bottom:34px;stroke:rgba(128,182,255,.19);animation:float 8s ease-in-out -3s infinite alternate-reverse}
+    footer{max-width:1220px;margin:0 auto;padding:0 34px 26px;display:flex;align-items:center;justify-content:space-between;color:#526b7a;font-size:9.5px;letter-spacing:.07em;position:relative;z-index:2}
+    footer span{display:flex;align-items:center;gap:8px}
+    footer i{width:3px;height:3px;border-radius:50%;background:#547885;display:inline-block}
+    .toast{position:fixed;z-index:20;left:50%;bottom:32px;transform:translate(-50%,16px);border-radius:10px;padding:10px 17px;background:rgba(21,35,44,.97);border:1px solid rgba(125,227,210,.3);color:#d8f6f0;font-size:11.5px;box-shadow:0 12px 35px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes float{from{transform:translate3d(0,0,0)}to{transform:translate3d(9px,-7px,0)}}
+    @keyframes breathe{from{opacity:.55;transform:scale(.965)}to{opacity:.9;transform:scale(1.045)}}
+    @keyframes drift{to{stroke-dashoffset:-120}}
+    @media(max-width:980px){main{grid-template-columns:1fr;gap:13px;padding-top:12px;text-align:center}.intro{display:flex;flex-direction:column;align-items:center;padding-top:13px}.bio{max-width:610px}.role,.quote,.values,.name-underline{justify-content:center}.values{justify-content:center}.portrait-zone{min-height:520px;margin-top:-10px}.orbit{width:370px;height:370px}.orbit.second{width:418px;height:418px}footer{flex-direction:column;gap:8px;text-align:center;padding-bottom:22px}}
+    @media(max-width:540px){nav{padding:0 18px;height:72px}.brand small{display:none}main{padding:18px 18px 44px}.hello{font-size:28px}h1{font-size:51px}.eyebrow{margin-bottom:22px}.bio{font-size:12.5px;line-height:2}.quote{font-size:18px}.value{font-size:9.5px;padding:5px 9px}.portrait-zone{min-height:480px}.orbit.second{width:385px;height:385px}.profile-card{padding:24px 21px 21px}.avatar{width:128px;height:128px}.avatar span{font-size:61px}footer{padding-left:18px;padding-right:18px;font-size:9px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div><div class="aurora one" aria-hidden="true"></div><div class="aurora two" aria-hidden="true"></div>
+  <nav>
+    <a class="brand" href="/" aria-label="回到微动 AI 工作台">
+      <img src="/favicon.svg" alt=""><span><strong>微动 <em>AI</em></strong><small>STILLWIND</small></span>
+    </a>
+    <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回工作台</a>
+  </nav>
+  <main>
+    <section class="intro" aria-labelledby="creator-name">
+      <div class="eyebrow"><i></i><b>MEET THE MAKER</b><span>创作者手记</span></div>
+      <p class="hello">你好，我是</p>
+      <h1 id="creator-name">婉好你的手</h1>
+      <div class="name-underline" aria-hidden="true">
+        <svg viewBox="0 0 190 20"><path d="M2 13C26 3 36 15 51 11S77 4 93 11s27 3 40-2 28 1 55-2"/></svg>
+        <span>一阵微风，一次呼吸</span>
+      </div>
+      <p class="role"><span class="mark"></span>微动 AI · Stillwind 的创作者</p>
+      <p class="bio">我喜欢那些安静、却好像下一秒就会动起来的画。于是我做了<strong>微动 AI</strong>：让 AI 读懂光影和轮廓，再让每一缕发丝、每一圈水波，按自己的节奏轻轻呼吸。<strong>不重绘你的画，只把藏着的微风放出来。</strong></p>
+      <p class="quote"><span>让每一张静图，<em>都有自己的微风。</em></span></p>
+      <div class="values" aria-label="创作理念">
+        <span class="value"><svg viewBox="0 0 24 24"><path d="M4 12c5-7 9-7 12-2s5 2 4-2M5 17c4-3 7-2 10 1"/></svg>保留原画</span>
+        <span class="value"><svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>克制而自然</span>
+        <span class="value"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg>本地优先</span>
+      </div>
+    </section>
+    <section class="portrait-zone" aria-label="创作者名片">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"></div><div class="orbit second" aria-hidden="true"></div>
+      <svg class="wind-symbol w1" viewBox="0 0 180 70" aria-hidden="true"><path d="M4 23c26-19 48-19 59-7 9 10 0 24-13 20-10-3-5-16 8-15 23 1 44 12 74 1M18 43c30-10 53-2 70 7 15 8 34 7 52-7M84 39c15-8 28-10 44-11"/></svg>
+      <svg class="wind-symbol w2" viewBox="0 0 160 60" aria-hidden="true"><path d="M4 23c22-13 38-9 52 1 10 7 24 4 32-4M22 41c23-8 36 1 51 5 14 4 28 1 42-8"/></svg>
+      <article class="profile-card">
+        <div class="card-top"><span class="card-label"><i></i>CREATOR PROFILE</span><span class="card-no">NO. 001</span></div>
+        <div class="avatar-wrap">
+          <div class="avatar" aria-hidden="true"><span>婉</span><svg class="tiny-wind" viewBox="0 0 40 26"><path d="M3 14c7-8 12-8 17-2s9 4 15-4M6 20c7-3 12 1 18 0"/></svg></div>
+        </div>
+        <h2 class="card-name">婉好你的手</h2>
+        <p class="card-role">独立创作者 · 微动 AI 发起人</p>
+        <div class="card-divider"></div>
+        <div class="contact-label"><span>CONTACT · 找到我</span><span>01</span></div>
+        <div class="gmail-box" id="mailBox">
+          <div class="mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div class="mail-copy"><small>GMAIL · 谷歌邮箱</small><span class="empty" id="mailText" role="status">邮箱地址待填写</span></div>
+          <button class="copy-btn" id="copyMail" type="button" title="复制邮箱地址" aria-label="复制邮箱地址" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        </div>
+        <div class="card-foot"><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4zM4 7l8 6 8-6"/></svg><span id="contactNote">可通过 Gmail 联系创作者</span></div>
+      </article>
+    </section>
+  </main>
+  <footer><span>© 2026 婉好你的手 · 微动 AI Stillwind</span><span><i></i>做让原画保留自己的动态<i></i>用微风认识同好</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    // ── 在这里填写创作者的 Gmail 地址即可启用 mailto 与一键复制 ──────────────
+    // 例如：const CREATOR_EMAIL = "yourname@gmail.com";
+    const CREATOR_EMAIL = "13810131082v@gmail.com";
+    // ─────────────────────────────────────────────────────────────────────────
+    (() => {
+      const box = document.getElementById("mailBox"), text = document.getElementById("mailText"), copy = document.getElementById("copyMail"), toast = document.getElementById("toast");
+      let timer;
+      function notify(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2400); }
+      if (/^[^\s@]+@gmail\.com$/i.test(CREATOR_EMAIL)) {
+        const link = document.createElement("a"); link.href = "mailto:" + CREATOR_EMAIL; link.textContent = CREATOR_EMAIL; text.replaceWith(link);
+        box.classList.add("ready"); copy.disabled = false;
+        copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(CREATOR_EMAIL); notify("Gmail 地址已复制"); } catch (_) { notify(CREATOR_EMAIL); } });
+      } else {
+        copy.addEventListener("click", () => notify("邮箱地址尚未填写"));
+        document.getElementById("contactNote").textContent = "Gmail 联系地址 · 待创作者填写";
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="微动 AI · 保留原画，让一张静图轻轻呼吸。AI 看懂画面，生成可编辑的微动循环壁纸。">
+  <title>微动 AI · 让一张图轻轻呼吸</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M10 18c8-8 17-8 24-3 6 4 3 11-4 9-5-2-2-8 4-7M7 29c10-4 17 0 21 4 3 4 9 4 12-1M20 11c5-4 11-3 15 1"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">微动 <span>AI</span></div>
+        <div class="brand-sub">STILLWIND · 让一张图轻轻呼吸</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="aiStatus" class="status-pill checking"><span class="status-dot"></span><span id="aiStatusText">正在检查 AI 导演…</span></div>
+      <a id="creatorLink" class="ghost-btn creator-link" href="/creator.html" title="认识微动 AI 的创作者">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.1L20.5 11l-6.3 1.9L12 19l-2.2-6.1L3.5 11l6.3-1.9z"/></svg>创作者
+      </a>
+      <button id="settingsBtn" class="ghost-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M8 14v6"/></svg>AI 设置
+      </button>
+      <button id="helpBtn" class="icon-btn" type="button" title="使用提示" aria-label="使用提示">?</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="rail left-rail">
+      <button id="uploadBtn" class="upload-btn" type="button">
+        <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></span>
+        <span><strong>上传一张静图</strong><small>JPG / PNG / WebP · 最长边自动压到 2560px</small></span>
+      </button>
+      <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+      <div class="rail-label"><span>灵感示例</span><span class="rail-line"></span></div>
+      <div id="exampleList" class="example-list"><div class="skeleton card-skeleton"></div></div>
+      <div class="rail-label"><span>微动是怎么发生的</span><span class="rail-line"></span></div>
+      <ol class="how-list">
+        <li><b>1</b><span><strong>看懂画面</strong>AI 导演建议哪里能动、哪里别动。</span></li>
+        <li><b>2</b><span><strong>保留原画</strong>只做局部弹性位移与明暗变化，不重绘五官。</span></li>
+        <li><b>3</b><span><strong>闭环输出</strong>首尾姿态相接，可导出循环 MP4 / GIF。</span></li>
+      </ol>
+      <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.8 8-7 10-4.2-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg><span>图片与渲染留在本机。只有点「AI 看这张图」时，才会把图片发送到你配置的模型服务。</span></div>
+    </aside>
+
+    <section class="stage-column">
+      <div class="stage-top">
+        <div class="file-heading"><span class="file-dot"></span><strong id="fileName">还没有打开图片</strong><span id="imageDims" class="file-dims"></span></div>
+        <div id="modeTag" class="mode-tag">等待画布</div>
+      </div>
+      <div id="stage" class="stage">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 120 120"><rect x="22" y="18" width="76" height="86" rx="13"/><path d="M22 80l22-21 17 14 12-11 25 23M45 42h.01"/><path class="wind" d="M8 43c9-8 14-8 19 0M93 63c9-4 13 3 19 0M91 77c7-3 12 2 17 0"/></svg></div>
+          <h1>把静图拖到这里</h1>
+          <p>也可以先打开左边的示例，零配置体验发丝微动。</p>
+          <button id="emptyUpload" class="primary-btn" type="button">选择本地图片</button>
+          <div class="empty-formats">PNG · JPG · WEBP · BMP</div>
+        </div>
+        <div id="artboard" class="artboard" hidden>
+          <img id="baseImage" alt="待制作微动的原画" draggable="false">
+          <video id="previewVideo" muted loop playsinline hidden></video>
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+          <div id="brushCursor" hidden></div>
+          <div id="canvasBadge" class="canvas-badge"><span class="badge-dot"></span><span id="canvasBadgeText">原图 · 尚未添加运动</span></div>
+        </div>
+        <div id="stageBusy" class="stage-busy" hidden><div class="orb-spinner"></div><strong id="busyTitle">正在编排微风…</strong><span id="busySub">逐帧从原图重采样，不会累积模糊</span></div>
+        <div id="dropHint" class="drop-hint">松开，把图片放到工作台</div>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="preview-btn" type="button" disabled><span class="play-icon">▶</span><span id="playLabel">生成动态预览</span></button>
+        <div class="preview-info"><span id="previewStatus">打开示例或上传图片开始</span><small>无缝循环 · 本机渲染</small></div>
+        <div class="transport-controls">
+          <label class="select-control"><span>循环时长</span><select id="durationSelect" disabled><option value="4">4 秒</option><option value="6" selected>6 秒</option><option value="8">8 秒</option></select></label>
+          <label class="master-control"><span>整体律动 <output id="masterOut">100%</output></span><input id="masterRange" type="range" min="10" max="160" value="100" step="5" disabled></label>
+        </div>
+      </div>
+    </section>
+
+    <aside class="rail right-rail">
+      <div class="inspector-scroll">
+        <section class="director-card">
+          <div class="section-title"><div class="director-title"><span class="spark" aria-hidden="true">✦</span><h2>AI 导演</h2><span class="tag">多模态</span></div><span id="aiEngineLabel" class="muted small">离线可手动创作</span></div>
+          <p class="section-desc">描述你想要的氛围。AI 只写运动脚本，不重绘你的画。</p>
+          <div class="prompt-box"><textarea id="promptInput" rows="3" maxlength="500" placeholder="例如：微风从左边吹来，只让刘海和下摆轻轻摆动，脸和耳饰不要动。"></textarea><span class="char-count"><span id="promptCount">0</span>/500</span></div>
+          <div class="suggestions"><button type="button" data-prompt="微风拂过，头发和衣角轻轻摆动，幅度小而克制，五官保持不动。">🍃 微风拂发</button><button type="button" data-prompt="只让画面里的光源轻轻呼吸，其他部分保持静止，做安静的氛围微动。">🕯 光影呼吸</button><button type="button" data-prompt="让水面和倒影缓慢起伏，其他物体和构图保持稳定。">🌊 水波微漾</button></div>
+          <button id="analyzeBtn" class="ai-btn" type="button" disabled><span class="ai-btn-star">✦</span><span id="analyzeLabel">让 AI 看这张图</span><span class="ai-btn-arrow">→</span></button>
+          <div id="aiResult" class="ai-result" hidden></div>
+        </section>
+
+        <section class="layers-section">
+          <div class="section-title"><div><h2>运动图层</h2><span id="layerCount" class="count-badge">0</span></div><span class="muted small">可叠加 · 可单独关闭</span></div>
+          <div class="add-row">
+            <button type="button" class="add-layer" data-add="sway" disabled title="画出从固定端到自由端的走势"><i class="kind-dot sway"></i>＋ 摆动</button>
+            <button type="button" class="add-layer" data-add="wave" disabled title="水波、雾气、倒影"><i class="kind-dot wave"></i>＋ 水波</button>
+            <button type="button" class="add-layer" data-add="glow" disabled title="光斑、灯火、星点"><i class="kind-dot glow"></i>＋ 光晕</button>
+          </div>
+          <div id="emptyLayers" class="empty-layers"><span>还没有运动图层</span><small>让 AI 生成建议，或手动添加一个后直接在图上涂抹。</small></div>
+          <div id="layerList" class="layer-list"></div>
+          <div id="layerEditor" class="layer-editor" hidden>
+            <div class="editor-head"><span class="editor-color" id="editorColor"></span><strong id="editorName"></strong><span id="editorKind" class="muted small"></span></div>
+            <div class="brush-row"><span class="brush-icon">✎</span><label for="brushRange">笔刷粗细</label><input id="brushRange" type="range" min="4" max="56" value="12" step="1"><output id="brushOut">12 px</output></div>
+            <p class="brush-tip" id="brushTip">按住鼠标，从固定端向自由端涂抹。起笔处不动，收笔的发梢或衣角摆动最大。</p>
+            <div class="sliders-grid">
+              <label><span>摆动强度 <output id="strengthOut"></output></span><input id="strengthRange" type="range" min="4" max="85" value="32" step="1"></label>
+              <label><span>来回次数 <output id="cyclesOut"></output></span><input id="cyclesRange" type="range" min="1" max="4" value="1" step="1"></label>
+              <label><span>弯曲 / 卷曲 <output id="flexOut"></output></span><input id="flexRange" type="range" min="-80" max="80" value="0" step="2"></label>
+              <label><span>起始相位 <output id="phaseOut"></output></span><input id="phaseRange" type="range" min="0" max="63" value="0" step="1"></label>
+            </div>
+            <div class="editor-actions"><button id="clearLayerBtn" type="button" class="text-btn">清空笔触</button><button id="deleteLayerBtn" type="button" class="text-btn danger">删除图层</button></div>
+          </div>
+        </section>
+      </div>
+      <div class="publish-bar">
+        <div class="publish-copy"><strong>变成会呼吸的壁纸</strong><small>MP4 保留原始分辨率 · GIF 自动优化尺寸</small></div>
+        <div class="publish-buttons"><button id="exportMp4Btn" class="export-btn primary" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>导出 MP4</button><button id="exportGifBtn" class="export-btn" type="button" disabled>GIF</button></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="jobPanel" class="job-panel" hidden>
+    <div class="job-top"><div class="job-icon">◈</div><div><strong id="jobTitle">正在渲染成片</strong><small id="jobStage">排队中</small></div><button id="jobClose" class="job-close" type="button" aria-label="关闭任务面板">×</button></div>
+    <div class="job-progress"><div id="jobBar" class="job-bar"></div></div>
+    <div class="job-foot"><span id="jobPercent">0%</span><a id="jobDownload" class="job-download" href="#" download hidden>保存到本机 ↓</a></div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div id="settingsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+      <div class="modal-head"><div><span class="eyebrow">BYOK · 用你自己的模型额度</span><h2 id="settingsTitle">AI 导演设置</h2></div><button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button></div>
+      <p class="modal-desc">兼容 OpenAI 格式的多模态接口，默认是支持看图的 <b>DeepSeek-V4.1-Flash</b>。密钥只随「让 AI 看这张图」请求发送，只保存在当前页面内存里，不写入项目文件。</p>
+      <label class="field"><span>API Key <em>必填（或由启动环境变量提供）</em></span><div class="secure-input"><input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…"><button id="toggleKey" type="button">显示</button></div></label>
+      <div class="field-grid">
+        <label class="field"><span>模型名</span><input id="modelInput" type="text" autocomplete="off" spellcheck="false"></label>
+        <label class="field"><span>接口根地址</span><input id="baseUrlInput" type="url" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="modal-note"><span>🛡</span><div><b>先试免费路线？</b>不填 Key 也能打开「银发 · 微风经过」示例，直接用离线方案、手动涂抹和导出。</div></div>
+      <div class="modal-actions"><button type="button" class="ghost-btn" data-close-modal>取消</button><button id="saveSettingsBtn" type="button" class="primary-btn">保存到本次会话</button></div>
+    </div>
+
+    <div id="helpModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <div class="modal-head"><div><span class="eyebrow">一分钟上手</span><h2 id="helpTitle">像导演一样指挥微动</h2></div><button class="modal-close" data-close-modal type="button" aria-label="关闭">×</button></div>
+      <div class="help-grid">
+        <div><b>① 先看懂工具</b><p><strong>摆动</strong>适合发丝、衣角、叶片：笔触要有起点与终点。起笔是固定端，收笔是自由端，幅度沿笔触逐渐变大。</p></div>
+        <div><b>② 少量而准确</b><p>宁可只动两三缕，也不要整张图一起晃。脸、眼睛、文字和首饰不要涂。每层只做一种动作，用不同的相位让它们错开。</p></div>
+        <div><b>③ 预览后导出</b><p>改任何参数都要重新生成预览。MP4 以原始分辨率输出，适合做壁纸；GIF 较轻，适合分享。首尾使用整数周期，可无限循环。</p></div>
+        <div><b>④ 关于 AI</b><p>AI 只输出运动方案，不生成像素。自动描线可能不够准，你可以改强度或直接清空重画。不上传图片就不会调用任何 AI。</p></div>
+      </div>
+      <div class="shortcut-line"><kbd>Space</kbd> 预览 / 暂停 <span>·</span> <kbd>Esc</kbd> 关闭弹窗或暂停涂抹 <span>·</span> 所有渲染都在本机完成</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>
